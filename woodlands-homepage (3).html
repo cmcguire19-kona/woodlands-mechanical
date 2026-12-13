@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Heating, cooling, and plumbing service in Northern Colorado.">
+  <title>Woodlands Mechanical | Heating, Cooling &amp; Plumbing</title>
+  <style>
+    :root {
+      --green: #173b32;
+      --dark-green: #102c25;
+      --cream: #f7f5ed;
+      --gold: #d7b66b;
+      --ink: #202b27;
+      --muted: #5c6862;
+      --white: #fff;
+      --border: #dce2dc;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--dark-green);
+      color: var(--white);
+      font-size: .95rem;
+    }
+
+    .topbar-inner,
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: .8rem 0;
+    }
+
+    .topbar a,
+    .header-phone {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    nav a {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button {
+      display: inline-block;
+      padding: .85rem 1.15rem;
+      border: 2px solid var(--green);
+      border-radius: .45rem;
+      background: var(--green);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--dark-green);
+      border-color: var(--dark-green);
+    }
+
+    .button.secondary {
+      border-color: var(--white);
+      background: transparent;
+      color: var(--white);
+    }
+
+    .hero {
+      padding: clamp(3rem, 8vw, 6.5rem) 0;
+      background: linear-gradient(90deg, rgba(16, 44, 37, .96), rgba(16, 44, 37, .78));
+      color: var(--white);
+    }
+
+    .hero-content { max-width: 720px; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: .5rem 0 1rem;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.08;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 0 1.5rem;
+      font-size: 1.15rem;
+    }
+
+    .hero .button {
+      margin: .25rem .5rem .25rem 0;
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--dark-green);
+    }
+
+    .hero .button.secondary {
+      border-color: var(--white);
+      background: transparent;
+      color: var(--white);
+    }
+
+    section { padding: 3.5rem 0; }
+
+    h2 {
+      margin: 0 0 .65rem;
+      color: var(--green);
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.2;
+    }
+
+    .intro {
+      max-width: 680px;
+      margin: 0 0 1.6rem;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      background: var(--white);
+    }
+
+    .card h3 {
+      margin: 0 0 .45rem;
+      color: var(--green);
+      font-size: 1.25rem;
+    }
+
+    .callout { background: #e9eee8; }
+
+    .callout-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .towns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 1.2rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .towns li {
+      padding: .4rem .75rem;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--white);
+    }
+
+    .form-notice {
+      max-width: 700px;
+      padding: 1rem;
+      border-left: 4px solid var(--gold);
+      background: var(--white);
+    }
+
+    footer {
+      padding: 1.5rem 0 5rem;
+      background: var(--dark-green);
+      color: var(--white);
+    }
+
+    footer a { color: var(--white); }
+
+    .mobile-call { display: none; }
+
+    @media (max-width: 700px) {
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand-logo {
+        width: 76px;
+        height: 76px;
+      }
+
+      nav { gap: .8rem 1rem; }
+
+      .cards { grid-template-columns: 1fr; }
+
+      .callout-box {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .mobile-call {
+        position: fixed;
+        z-index: 10;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: .65rem 1rem;
+        border-top: 1px solid var(--border);
+        background: var(--white);
+      }
+
+      .mobile-call .button {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>Serving Northern Colorado</span>
+      <a href="tel:+19706912601">Call Woodlands Mechanical: (970) 691-2601</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Woodlands Mechanical home">
+        <img
+          class="brand-logo"
+          src="woodlands-mechanical-logo.png"
+          alt="Woodlands Mechanical logo"
+        >
+        <span>Heating · Cooling · Plumbing</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#service-area">Service area</a>
+        <a href="#request">Request service</a>
+        <a class="header-phone" href="tel:+19706912601">(970) 691-2601</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Serving Northern Colorado</div>
+        <h1>Heating, cooling, and plumbing service</h1>
+        <p>
+          Need help with your home’s heating, cooling, or plumbing?
+          Call Woodlands Mechanical to discuss your service needs.
+        </p>
+        <a class="button" href="tel:+19706912601">Call (970) 691-2601</a>
+        <a class="button secondary" href="#request">Request service</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>How can we help?</h2>
+        <p class="intro">
+          Call us about the heating, cooling, or plumbing service you need.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Heating</h3>
+            <p>Call to discuss your heating service needs.</p>
+            <a href="tel:+19706912601">Call about heating</a>
+          </article>
+
+          <article class="card">
+            <h3>Cooling</h3>
+            <p>Call to discuss your cooling service needs.</p>
+            <a href="tel:+19706912601">Call about cooling</a>
+          </article>
+
+          <article class="card">
+            <h3>Plumbing</h3>
+            <p>Call to discuss your plumbing service needs.</p>
+            <a href="tel:+19706912601">Call about plumbing</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout">
+      <div class="wrap callout-box">
+        <div>
+          <h2>Talk with us about your project</h2>
+          <p class="intro">
+            Call to discuss what’s going on and the next step.
+          </p>
+        </div>
+        <a class="button" href="tel:+19706912601">Call (970) 691-2601</a>
+      </div>
+    </section>
+
+    <section id="service-area">
+      <div class="wrap">
+        <h2>Serving Northern Colorado</h2>
+        <p class="intro">Service areas:</p>
+        <ul class="towns">
+          <li>Fort Collins</li>
+          <li>Loveland</li>
+          <li>Timnath</li>
+          <li>Windsor</li>
+          <li>Wellington</li>
+          <li>Nunn</li>
+          <li>Carr</li>
+          <li>Red Feather</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="request" class="callout">
+      <div class="wrap">
+        <h2>Request service</h2>
+        <p class="intro">
+          The online request form is not connected yet. Please call to request service.
+        </p>
+        <p class="form-notice">
+          <a class="button" href="tel:+19706912601">Call (970) 691-2601</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Woodlands Mechanical</strong><br>
+      Heating · Cooling · Plumbing<br>
+      Serving Northern Colorado<br>
+      <a href="tel:+19706912601">(970) 691-2601</a>
+    </div>
+  </footer>
+
+  <div class="mobile-call">
+    <a class="button" href="tel:+19706912601">Call Woodlands Mechanical</a>
+  </div>
+</body>
+</html>
